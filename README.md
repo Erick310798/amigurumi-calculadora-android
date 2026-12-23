@@ -10,7 +10,7 @@ App para Android que calcula el precio de venta de tus tejidos a partir de los m
 
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
-![Versión 1.3](https://img.shields.io/badge/versi%C3%B3n-1.3-FF8FB1)
+![Versión 1.4](https://img.shields.io/badge/versi%C3%B3n-1.4-FF8FB1)
 
 [**Probar en la web**](https://erick310798.github.io/amigurumi-calculadora/) · [**Descargar la APK**](https://erick310798.github.io/amigurumi-calculadora/#descarga)
 
