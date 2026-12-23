@@ -8,6 +8,7 @@ import android.print.PrintManager
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -41,6 +42,26 @@ class MainActivity : AppCompatActivity() {
         myWebView.addJavascriptInterface(WebAppInterface(this, myWebView), "AndroidApp")
 
         myWebView.loadUrl("file:///android_asset/index.html")
+
+        // Botón Atrás: desde la calculadora o la moneda vuelve al inicio; desde el inicio, sale de la app
+        onBackPressedDispatcher.addCallback(this) {
+            myWebView.evaluateJavascript(
+                """
+                (function () {
+                    if (document.getElementById("start-screen").style.display !== "none") return false;
+                    showScreen("start-screen");
+                    return true;
+                })()
+                """.trimIndent()
+            ) { volvioAlInicio ->
+                if (volvioAlInicio != "true") {
+                    // Deja que Android haga su acción normal, sin destruir la pantalla a la fuerza
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            }
+        }
     }
 }
 
